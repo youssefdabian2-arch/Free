@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debo Gaming Store</title>
+    <style>
+        /* ضبط الأبعاد والريزوليوشن ليكون متوافق مع كل الشاشات */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 95%; /* استغلال مساحة الشاشة */
+            max-width: 450px;
+            background: #161b22;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.8);
+            text-align: center; /* توسيط كل المحتوى لإلغاء الفراغات */
+            border: 1px solid #30363d;
+            box-sizing: border-box; /* لضمان عدم خروج العناصر عن الحواف */
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h2 { color: #58a6ff; margin-bottom: 15px; font-size: 24px; }
+        p { line-height: 1.5; color: #c9d1d9; font-size: 16px; margin-bottom: 20px; }
+
+        /* تنسيق العناصر لتكون متساوية العرض وبدون مسافات جانبية زائدة */
+        .store-item {
+            background: #21262d;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+            font-weight: bold;
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            background-color: #238636;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .wa-btn {
+            background-color: #25D366;
+            text-decoration: none;
+            display: block;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- الصفحة 1: المسابقات -->
+    <div id="page1" class="page active">
+        <h2>🏆 مسابقات eFootball</h2>
+        <p>انضم الآن لأقوى تحديات بيس 2026. جوائز يومية وبطولات أسبوعية بانتظار المحترفين فقط!</p>
+        <div class="store-item">🎮 بطولة النخبة الأسبوعية</div>
+        <div class="store-item">🔥 تحدي 1 ضد 1 (جوائز كوينز)</div>
+        <button class="btn" onclick="nextPage(2)">التالي (Next)</button>
+    </div>
+
+    <!-- الصفحة 2: الحساب المجاني -->
+    <div id="page2" class="page">
+        <h2>🎁 سحب الحساب المجاني</h2>
+        <p>فرصة ذهبية للحصول على حساب "Full Epic" مجاناً. سيتم اختيار الفائز من بين المتفاعلين في المتجر.</p>
+        <div class="store-item">✨ تشكيلة أساطير كاملة</div>
+        <div class="store-item">💰 5000 كوينز مجانية</div>
+        <button class="btn" onclick="nextPage(3)">التالي (Next)</button>
+    </div>
+
+    <!-- الصفحة 3: متجر Debo والتبديل -->
+    <div id="page3" class="page">
+        <h2>🛒 متجر Debo Gaming</h2>
+        <div class="store-item">💎 شحن كوينز فوري</div>
+        <div class="store-item">📈 رفع ليفل الحساب</div>
+        <div class="store-item">⭐ بيع حسابات جاهزة</div>
+        
+        <p style="margin-top:20px; color:#ff7b72;">** عرض خاص: أرسل حسابك الحالي لتبديله بالحساب المجاني فوراً! **</p>
+        
+        <!-- استبدل الرقم برقمك الخاص -->
+        <a href="https://wa.me/201501586434?text=أريد%20تبديل%20حسابي%20بالحساب%20المجاني" class="btn wa-btn">ارسل حسابك للتبديل على واتساب</a>
+    </div>
+</div>
+
+<script>
+    function nextPage(pageNumber) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + pageNumber).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
